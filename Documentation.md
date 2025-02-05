@@ -106,7 +106,7 @@ python3 sos.py --nosel --seed 42 --tree add_grad_6.trees --muTree add_grad_6_mu.
 - Default values are provided for many parameters, but some require user specification.
 - Running with multiple analysis flags (`--vcf`, `--gwas`, `--ihs`) may require significant computational resources.
 
-
+## Workflow
 
 ### Running `SOS` using Snakemake workflows
 Snakemake workflows can be found within the `rules/` folders of each example epidemic in this repository. There are rules to run the demographic history (if you haven't done so already) as well as the epidemic part of the simulation.
@@ -136,7 +136,7 @@ More examples can be found in the `configs/` folder of each respective epidemic.
 
 ****NOTE: At the moment only SLiM code for additive and recessive selection have been provided as examples. An equation to implement a dominant model can be found in the Materials & Methods section of our manuscript.***
 
-### Quick usage
+### Quick `snakemake` usage
 
 Activate the SOS environment
 ```
