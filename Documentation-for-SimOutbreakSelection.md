@@ -41,6 +41,8 @@ In this example, `p2` is the population of interest.
 
 ## Usage
 
+### Using `SOS`
+
 ### Running `SOS` using Snakemake workflows
 Snakemake workflows can be found within the `rules/` folders of each example epidemic in this repository. There are rules to run the demographic history (if you haven't done so already) as well as the epidemic part of the simulation.
 
