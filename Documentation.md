@@ -41,7 +41,72 @@ In this example, `p2` is the population of interest.
 
 ## Usage
 
-### Using `SOS`
+### Using SimOutbreakSelection: `SOS`
+
+#### Command-Line Arguments
+Below is a breakdown of the command-line arguments available in `SOS`:
+
+#### Required Inputs
+- `--tree <file>`: Path to the tree file without mutations.
+- `--muTree <file>`: Path to the mutated and recapitated tree file.
+
+##### Simulation Parameters
+- `--bottle <int>`: SLiM generation(s) marking a bottleneck event. Default: `58002`.
+- `--select <int>`: Site of the selected variant. Default: `13811692`.
+- `--generations <int int>`: SLiM generations to compare (e.g., `58002 58012`). Default: `[58002, 58012]`.
+- `--chromosomes <int+>`: Chromosomes simulated in SLiM (e.g., `21 22`). Default: `[21, 22]`.
+- `--dead <int>`: Generation of the deceased individual of interest.
+- `--demegen <int>`: Last SLiM generation of demographic history. Default: `58000`.
+- `--ne <int>`: Ancestral effective population size. Default: `7310`.
+- `--mu <float>`: Mutation rate for neutral mutations. Default: `2.36e-8`.
+- `--rec <float>`: Uniform recombination rate for recapitation. Default: `1e-8`.
+- `--seed <int>`: Seed for the simulation. Default: current Unix time.
+
+##### Sampling and Analysis
+- `--putparents <file>`: CSV file containing both dead and alive individuals.
+- `--sampling <int+>`: Number of samples for each generation/grouping. If comparing with deceased individuals, input their sample size first. Default: `100`.
+- `--mixCem <float>`: Proportion of diseased dead in a mixed cemetery sample (e.g., `0.5`).
+- `--realhet`: Counts true heterozygous sites for a given generation (After).
+- `--midchrom <int+>`: Position to divide SLiM-created chromosomes for plots and VCF output. Default: `[33759515]`.
+
+##### Output Options
+- `--plots`: Generates visual representations of results.
+- `--winfst`: Calculates windowed FST (100kb windows).
+- `--vcf`: Creates files necessary to build a VCF.
+- `--nosel`: Skips running `selscan`.
+- `--pmap`: Uses physical positions instead of a genetic map for `iHS`.
+- `--recmaps <dir>`: Directory containing per-chromosome recombination maps, named as `slim_chr#_recode.map`.
+- `--ihs`: Produces input files for `selscan` or `rehh`.
+- `--gwas`: Produces input files for GWAS.
+- `--threads <int>`: Number of threads for `selscan`. Default: `1`.
+
+##### Working Directory
+- `--dir <dir>`: Specifies a different working directory.
+
+#### Example Usage
+Below is an example command using `SOS` to analyze a SLiM simulation output:
+
+```bash
+python3 sos.py --nosel --seed 42 --tree add_grad_6.trees --muTree add_grad_6_mu.trees \
+  --select 42136758 --bottle 40002 --dead 40002 --putparents nwf_putparents_6.csv \
+  --sampling 200 --vcf --gwas --ihs --plots --pmap --generations 40002 40002 \
+  --ne 100000 --mu 1.5e-8 --rec 1e-8 --demegen 40000
+```
+
+##### Explanation of the Example Command:
+- **Tree Files**: Specifies the original tree (`add_grad_6.trees`) and the mutated version (`add_grad_6_mu.trees`).
+- **Selection Analysis**: Investigates selection at site `42136758`.
+- **Demographic History**: Defines a bottleneck at generation `40002`.
+- **Sampling & Comparisons**: Uses `nwf_putparents_6.csv` to include both dead and alive individuals, sampling `200` per group.
+- **Output Generation**: Creates VCF, GWAS, and `iHS` input files, plots results, and uses a physical map (`--pmap`).
+- **Performance Control**: Uses seed `42` for reproducibility and sets `--nosel` to skip `selscan`.
+
+#### Notes
+- Ensure all input files are correctly formatted and available before running `SOS`.
+- Default values are provided for many parameters, but some require user specification.
+- Running with multiple analysis flags (`--vcf`, `--gwas`, `--ihs`) may require significant computational resources.
+
+
 
 ### Running `SOS` using Snakemake workflows
 Snakemake workflows can be found within the `rules/` folders of each example epidemic in this repository. There are rules to run the demographic history (if you haven't done so already) as well as the epidemic part of the simulation.
