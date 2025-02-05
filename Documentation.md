@@ -85,6 +85,7 @@ Below is a breakdown of the command-line arguments available in `SOS`:
 
 #### Example Usage
 Below is an example command using `SOS` to analyze a SLiM simulation output:
+<img width="696" alt="epidemic_sim_layout" src="https://github.com/user-attachments/assets/5da9e294-8579-4b38-89e8-d6d541c4c178" />
 
 ```bash
 python3 sos.py --nosel --seed 42 --tree add_grad_6.trees --muTree add_grad_6_mu.trees \
