@@ -84,7 +84,7 @@ Below is a breakdown of the command-line arguments available in `SOS`:
 - `--dir <dir>`: Specifies a different working directory.
 
 #### Example Usage
-Below is an example command using `SOS` to analyze a SLiM simulation output:
+Below is an example command using `SOS` to analyze a SLiM simulation output (i.e. tree sequence input):
 <img width="696" alt="epidemic_sim_layout" src="https://github.com/user-attachments/assets/5da9e294-8579-4b38-89e8-d6d541c4c178" />
 
 ```bash
@@ -95,7 +95,7 @@ python3 sos.py --nosel --seed 42 --tree add_grad_6.trees --muTree add_grad_6_mu.
 ```
 
 ##### Explanation of the Example Command:
-- **Tree Files**: Specifies the original tree (`add_grad_6.trees`) and the mutated version (`add_grad_6_mu.trees`).
+- **Treeseq Files**: Specifies the original tree (`add_grad_6.trees`) and the mutated version (`add_grad_6_mu.trees`).
 - **Selection Analysis**: Investigates selection at site `42136758`.
 - **Demographic History**: Defines a bottleneck at generation `40002`.
 - **Sampling & Comparisons**: Uses `nwf_putparents_6.csv` to include both dead and alive individuals, sampling `200` per group.
