@@ -135,7 +135,17 @@ dead:
 
 More examples can be found in the `configs/` folder of each respective epidemic.
 
-****NOTE: At the moment only SLiM code for additive and recessive selection have been provided as examples. An equation to implement a dominant model can be found in the Materials & Methods section of our manuscript.***
+****NOTE: At the moment only SLiM code for additive and recessive selection have been provided as examples. An equation to implement a dominant model can be found in the Methods section of our manuscript.***
+
+### In-House Comparison: Full-Length Two Chromosomes vs. Halved Genome Size
+
+When the genome length is reduced by half, the top 3 signals remain stable and retain comparable statistical power. However, inflation in power becomes more pronounced when analyzing beyond the top 3. This suggests that users should carefully consider the number of top signals included in their analysis, as including more than the top 3 may lead to inflated or misleading results in reduced genome contexts.
+
+**Test-case: Additive Selection for Rinderpest in African Cape Buffalo.** In panels A-C, we can see a comparison of estimated power when searching for epidemic-driven selection in African Cape Buffalo when using full-length chromosomes versus halved sized genomes comparing **(A) Top 3 SNPs, (B) Top 10 SNPs, and (C) Top 1 SNP** using FST whole genome scans. The first column is comparing samples from before the rinderpest epidemic versus a few generations after while the second column depicts the results when comparing samples from before the rinderpest epidemic versus present-day individuals. Each row is a different viability for those that carry the beneficial allele.
+
+![RinderpestAdditiveGithub](https://github.com/user-attachments/assets/62eadea1-e8a1-4a39-be97-123bdf3cfcae)
+
+
 
 ### Quick `snakemake` usage
 
